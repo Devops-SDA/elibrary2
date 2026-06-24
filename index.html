@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nipuna Technologies B.Tech College E-Library</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f2f5f9;
+}
+
+header{
+    background:#003366;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+
+header h1{
+    margin-bottom:10px;
+}
+
+.banner img{
+    width:100%;
+    height:350px;
+    object-fit:cover;
+}
+
+.container{
+    width:90%;
+    margin:auto;
+}
+
+.section-title{
+    text-align:center;
+    color:#003366;
+    margin:30px 0;
+}
+
+.branch-container{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:25px;
+    margin-bottom:50px;
+}
+
+.branch-card{
+    width:260px;
+    background:white;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 0 10px lightgray;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.branch-card:hover{
+    transform:translateY(-10px);
+}
+
+.branch-card img{
+    width:100%;
+    height:180px;
+    object-fit:cover;
+}
+
+.branch-card h2{
+    text-align:center;
+    color:#003366;
+    margin-top:15px;
+}
+
+.branch-card p{
+    text-align:center;
+    padding:15px;
+}
+
+.library-page{
+    display:none;
+}
+
+.back-btn{
+    background:red;
+    color:white;
+    border:none;
+    padding:10px 20px;
+    border-radius:5px;
+    cursor:pointer;
+    margin-bottom:20px;
+}
+
+.library-banner img{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+    border-radius:10px;
+    margin-bottom:20px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    background:white;
+    box-shadow:0 0 10px lightgray;
+}
+
+th{
+    background:#003366;
+    color:white;
+}
+
+th,td{
+    border:1px solid #ddd;
+    padding:10px;
+    text-align:center;
+}
+
+.book-cover{
+    width:80px;
+    border-radius:5px;
+}
+
+.read-btn{
+    background:green;
+    color:white;
+    border:none;
+    padding:8px 15px;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+.download-btn{
+    background:#ff6600;
+    color:white;
+    border:none;
+    padding:8px 15px;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+footer{
+    background:#003366;
+    color:white;
+    text-align:center;
+    padding:20px;
+    margin-top:50px;
+}
+
+@media(max-width:768px){
+table{
+display:block;
+overflow-x:auto;
+}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Nipuna Technologies B.Tech College</h1>
+<h2>E-Library Portal</h2>
+</header>
+
+<div class="banner">
+<img src="https://images.pexels.com/photos/159711/books-bookstore-book-reading-159711.jpeg" alt="">
+</div>
+
+<!-- HOME PAGE -->
+<div class="container" id="homePage">
+
+<h1 class="section-title">Select B.Tech Branch</h1>
+
+<div class="branch-container">
+
+<div class="branch-card" onclick="showLibrary('IT')">
+<img src="https://images.pexels.com/photos/1181675/pexels-photo-1181675.jpeg">
+<h2>IT</h2>
+<p>Information Technology</p>
+</div>
+
+<div class="branch-card" onclick="showLibrary('CSE')">
+<img src="https://images.pexels.com/photos/546819/pexels-photo-546819.jpeg">
+<h2>CSE</h2>
+<p>Computer Science Engineering</p>
+</div>
+
+<div class="branch-card" onclick="showLibrary('ECE')">
+<img src="https://images.pexels.com/photos/2582937/pexels-photo-2582937.jpeg">
+<h2>ECE</h2>
+<p>Electronics & Communication Engineering</p>
+</div>
+
+<div class="branch-card" onclick="showLibrary('ME')">
+<img src="https://images.pexels.com/photos/1108572/pexels-photo-1108572.jpeg">
+<h2>ME</h2>
+<p>Mechanical Engineering</p>
+</div>
+
+</div>
+</div>
+
+<!-- LIBRARY PAGE -->
+<div class="container library-page" id="libraryPage">
+
+<button class="back-btn" onclick="goHome()">⬅ Back</button>
+
+<h1 id="branchTitle" class="section-title"></h1>
+
+<div class="library-banner">
+<img src="https://images.pexels.com/photos/1370296/pexels-photo-1370296.jpeg">
+</div>
+
+<table>
+<thead>
+<tr>
+<th>S.No</th>
+<th>Cover</th>
+<th>Book Name</th>
+<th>Author</th>
+<th>Read</th>
+<th>Download</th>
+</tr>
+</thead>
+
+<tbody id="bookList"></tbody>
+
+</table>
+
+</div>
+
+<footer>
+© 2026 Nipuna Technologies B.Tech College - E-Library
+</footer>
+
+<script>
+
+const books = {
+
+IT:[
+{
+cover:"https://m.media-amazon.com/images/I/81eB+7+CkUL.jpg",
+name:"Computer Networks",
+author:"Andrew S. Tanenbaum",
+file:"https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf"
+},
+{
+cover:"https://m.media-amazon.com/images/I/71Y1kxPXBxL.jpg",
+name:"Operating Systems",
+author:"Galvin",
+file:"https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf"
+},
+{
+cover:"https://m.media-amazon.com/images/I/81T4LkL6G7L.jpg",
+name:"DBMS",
+author:"Korth",
+file:"https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf"
+}
+],
+
+CSE:[
+{
+cover:"https://m.media-amazon.com/images/I/71sBtM3Yi5L.jpg",
+name:"Data Structures",
+author:"Schaum",
+file:"https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf"
+},
+{
+cover:"https://m.media-amazon.com/images/I/91fPd+Y8LhL.jpg",
+name:"Java Programming",
+author:"Herbert Schildt",
+file:"https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf"
+},
+{
+cover:"https://m.media-amazon.com/images/I/81A7X2V9jzL.jpg",
+name:"Python Programming",
+author:"Mark Lutz",
+file:"https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf"
+}
+],
+
+ECE:[
+{
+cover:"https://m.media-amazon.com/images/I/81D5xM6fZEL.jpg",
+name:"Digital Electronics",
+author:"Morris Mano",
+file:"https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf"
+},
+{
+cover:"https://m.media-amazon.com/images/I/71h06pB2DzL.jpg",
+name:"Microprocessors",
+author:"Ramesh Gaonkar",
+file:"https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf"
+}
+],
+
+ME:[
+{
+cover:"https://m.media-amazon.com/images/I/71z9P7fQfLL.jpg",
+name:"Thermodynamics",
+author:"P.K. Nag",
+file:"https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf"
+},
+{
+cover:"https://m.media-amazon.com/images/I/71K89D6j87L.jpg",
+name:"Fluid Mechanics",
+author:"R.K. Rajput",
+file:"https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf"
+}
+]
+
+};
+
+function showLibrary(branch){
+
+document.getElementById("homePage").style.display="none";
+document.getElementById("libraryPage").style.display="block";
+
+document.getElementById("branchTitle").innerHTML=branch+" Branch Library";
+
+let rows="";
+
+books[branch].forEach((book,index)=>{
+
+rows+=`
+<tr>
+
+<td>${index+1}</td>
+
+<td>
+<img src="${book.cover}" class="book-cover">
+</td>
+
+<td>${book.name}</td>
+
+<td>${book.author}</td>
+
+<td>
+<button class="read-btn"
+onclick="window.open('${book.file}','_blank')">
+Read
+</button>
+</td>
+
+<td>
+<a href="${book.file}" download>
+<button class="download-btn">
+Download
+</button>
+</a>
+</td>
+
+</tr>
+`;
+
+});
+
+document.getElementById("bookList").innerHTML=rows;
+
+}
+
+function goHome(){
+
+document.getElementById("libraryPage").style.display="none";
+document.getElementById("homePage").style.display="block";
+
+}
+
+</script>
+
+</body>
+</html>
